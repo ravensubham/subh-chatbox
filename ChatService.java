@@ -1,14 +1,14 @@
 package com.example.chatbot.service;
 
-import com.google.ai.client.generativeai.GenerativeAI;
-import com.google.ai.client.generativeai.java.GenerativeAIClient;
+// import com.google.ai.client.generativeai.GenerativeAI;
+// import com.google.ai.client.generativeai.java.GenerativeAIClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ChatService {
 
-    private GenerativeAIClient client;
+    // private GenerativeAIClient client;
 
     public ChatService() {
         // Get API key from environment variable
@@ -19,10 +19,13 @@ public class ChatService {
             apiKey = "YOUR_API_KEY_HERE"; // ⚠️ Change this
         }
         
-        this.client = GenerativeAI.client(apiKey);
+        // this.client = GenerativeAI.client(apiKey);
     }
 
     public String generateReply(String message) throws Exception {
+        // Temporarily return a dummy response since dependency is not available
+        return "Hello! This is a dummy response. Please fix the Google AI dependency.";
+        /*
         try {
             var response = client.generateContent()
                 .fromModel("gemini-1.5-flash")
@@ -35,5 +38,6 @@ public class ChatService {
             System.err.println("API Error: " + e.getMessage());
             return "Sorry, I encountered an error: " + e.getMessage();
         }
+        */
     }
 }
